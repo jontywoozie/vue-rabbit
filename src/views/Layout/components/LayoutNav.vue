@@ -38,7 +38,7 @@
   <nav class="nav-bar">
     <div class="nav-container">
       <ul class="nav-father">
-        <template v-if=true>
+        <template v-if=false>
           <el-popconfirm class="box-item" title="确定退出吗？" confirm-button-text="确定" cancel-button-text="取消"
             cancel-button-type="warning" placement="top-end">
             <template #reference>
@@ -49,7 +49,9 @@
           <li><a href="#">关于我们</a></li>
         </template>
         <template v-else>
-          <li><a href="#">请先登录</a></li>
+          <li>
+            <RouterLink to="/login">请先登录</RouterLink>
+          </li>
           <li><a href="#">帮助中心</a></li>
           <li><a href="#">关于我们</a></li>
         </template>
