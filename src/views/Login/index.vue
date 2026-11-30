@@ -1,8 +1,8 @@
 <script setup>
-  import { userLoginAPI } from '@/api/user';
   import { ref } from 'vue';
   import { useRouter } from 'vue-router';
   import { ElMessage } from 'element-plus'
+  import { useUserStore } from '@/stores/user';
   import 'element-plus/theme-chalk/el-message.css'
   const form = ref({
     account: '',
@@ -27,15 +27,15 @@
   })
   const elFormRef = ref(null)
   const rt = useRouter()
+  const userStore = useUserStore()
   const valiForm = () => {
     elFormRef.value.validate(async (vali) => {
       if (vali) {
         //TODO
-        const res = await userLoginAPI(form.value.account, form.value.password)
+        await userStore.getUserData(form.value.account, form.value.password)
         // 为什么登录不成功下面不再走了？
         ElMessage({ type: 'success', message: '登录成功' })
         rt.replace('/')
-        console.log(res)
       }
     })
   }
