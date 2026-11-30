@@ -8,7 +8,10 @@ export const useUserStore = defineStore('user', () => {
     userdata.value = res.result
     console.log(userdata.value)
   }
-  return { userdata, getUserData }
+  const clearUserData = () => {
+    userdata.value = {}
+  }
+  return { userdata, getUserData, clearUserData }
 },
   {
     persist: true,

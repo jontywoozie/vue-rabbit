@@ -1,15 +1,23 @@
+import { useUserStore } from "@/stores/user";
 import axios from "axios";
 import { ElMessage } from "element-plus";
+import { useRouter } from "vue-router";
 const httpInstance = axios.create(
   {
     baseURL: '/dev-api',
     timeout: 5000
   }
 )
-
 // 添加请求拦截器
 httpInstance.interceptors.request.use(function (config) {
   // 在发送请求之前做些什么
+  // 1. 从pinia获取token数据（必须在回调内调用，此时 Pinia 已激活）
+  const userStore = useUserStore()
+  // 2. 按照后端的要求拼接token数据
+  const token = userStore.userdata?.token
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`
+  }
   return config;
 }, function (error) {
   // 对请求错误做些什么
@@ -23,6 +31,13 @@ httpInstance.interceptors.response.use(function (response) {
   return response;
 }, function (error) {
   // 超出 2xx 范围的状态码都会触发该函数。
+  const state = error.response?.data?.state
+  if (state == '401') {
+    const userStore = useUserStore()
+    userStore.clearUserData()
+    const router = useRouter()
+    router.push('/login')
+  }
   // 对响应错误做点什么
   ElMessage({
     type: 'warning',

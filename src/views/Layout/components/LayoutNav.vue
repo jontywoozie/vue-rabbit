@@ -39,8 +39,8 @@
     <div class="nav-container">
       <ul class="nav-father">
         <template v-if=userStore.userdata.token>
-          <el-popconfirm class="box-item" title="确定退出吗？" confirm-button-text="确定" cancel-button-text="取消"
-            cancel-button-type="warning" placement="top-end">
+          <el-popconfirm @confirm="confirm" class="box-item" title="确定退出吗？" confirm-button-text="确定"
+            cancel-button-text="取消" cancel-button-type="warning" placement="top-end">
             <template #reference>
               <li><a href="#">退出登录</a></li>
             </template>
@@ -62,7 +62,15 @@
 
 <script setup>
   import { useUserStore } from '@/stores/user';
+  import { useRouter } from 'vue-router';
+
   const userStore = useUserStore()
+  const router = useRouter()
+  const confirm = () => {
+    // 清除登录用户信息
+    userStore.clearUserDate()
+    router.push('/login')
+  }
 </script>
 
 <style scoped>
