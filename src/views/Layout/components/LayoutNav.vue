@@ -38,7 +38,7 @@
   <nav class="nav-bar">
     <div class="nav-container">
       <ul class="nav-father">
-        <template v-if=false>
+        <template v-if=userStore.userdata.token>
           <el-popconfirm class="box-item" title="确定退出吗？" confirm-button-text="确定" cancel-button-text="取消"
             cancel-button-type="warning" placement="top-end">
             <template #reference>
@@ -61,7 +61,8 @@
 </template>
 
 <script setup>
-
+  import { useUserStore } from '@/stores/user';
+  const userStore = useUserStore()
 </script>
 
 <style scoped>

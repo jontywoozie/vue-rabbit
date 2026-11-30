@@ -9,4 +9,7 @@ export const useUserStore = defineStore('user', () => {
     console.log(userdata.value)
   }
   return { userdata, getUserData }
-})
+},
+  {
+    persist: true,
+  },)
