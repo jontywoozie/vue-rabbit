@@ -3,14 +3,43 @@
   import { onMounted, ref } from 'vue';
   import { useRoute } from 'vue-router';
   import GoodsHot from './components/GoodsHot.vue';
+  import { useCartStore } from '@/stores/cart.js';
+  import { ElMessage } from 'element-plus';
   const route = useRoute()
   const resDetailObj = ref({})
   const getDetail = async (id) => {
     const res = (await getDetailAPI(id)).data.result
     resDetailObj.value = res
   }
+  let mainSkuObj = {}
   const handleSkuChange = (skuObj) => {
     console.log(skuObj)
+    mainSkuObj = skuObj
+  }
+  const cartCount = ref(0)
+  const handleCartCountChange = () => {
+  }
+  const cartStore = useCartStore()
+  const handleAddCart = () => {
+    if (!mainSkuObj.skuId) {
+      ElMessage({ type: 'warning', message: '请选择规格' })
+      return
+    }
+    if (cartCount.value < 1) {
+      ElMessage({ type: 'warning', message: '数量至少为1' })
+      return
+    }
+    const cartObj = {
+      id: resDetailObj.value.id,
+      name: resDetailObj.value.name,
+      picture: resDetailObj.value.mainPictures[0],
+      price: resDetailObj.value.price,
+      count: cartCount.value,
+      skuId: mainSkuObj.skuId,
+      attrsText: mainSkuObj.specsText,
+      selected: true
+    }
+    cartStore.addCart(cartObj)
   }
   onMounted(() => {
     getDetail(route.params.id)
@@ -89,10 +118,10 @@
               <!-- sku组件 -->
               <xtx-sku :goods="resDetailObj" @change="handleSkuChange"></xtx-sku>
               <!-- 数据组件 -->
-
+              <el-input-number v-model="cartCount" :min=0 @change="handleCartCountChange" />
               <!-- 按钮组件 -->
               <div>
-                <el-button size="large" class="btn">
+                <el-button size="large" class="btn" @click="handleAddCart">
                   加入购物车
                 </el-button>
               </div>
